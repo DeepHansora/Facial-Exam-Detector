@@ -1,27 +1,77 @@
-# AI based Online Exam Proctoring System
-AI-Based Online Exam Proctoring System is an innovative project designed to maintain the integrity and security of online exams. Utilizing advanced artificial intelligence algorithms, this system monitors and evaluates test-takers in real-time, detecting any suspicious behavior or potential cheating attempts. Through features such as facial recognition, eye tracking, and keystroke analysis, it ensures a fair and transparent examination environment.
+# AI-Based Online Exam Proctoring System
 
-Moreover, the system generates a comprehensive log file named "activity.txt" that contains detailed records of all the activities and behaviors exhibited by the examinee during the examination. This log file serves as a valuable resource for educators and administrators, allowing them to review and analyze the test-taker's actions post-exam, aiding in the identification of any irregularities or concerns. With its automated monitoring capabilities and detailed activity logging, educators can confidently administer exams remotely, knowing that the integrity of the assessment process is upheld and supported by thorough documentation.
+## 📌 Overview
+The **AI-Based Online Exam Proctoring System** is a real-time application that uses artificial intelligence and computer vision to monitor students during online exams. The system automatically detects suspicious activities such as multiple people in the frame, eye movement, head pose changes, and unusual sounds, ensuring exam integrity in remote settings.
 
-## Key Features and Functions 
-1. Face Detection using Dlib
-2. Eye Gaze Detection
-3. Mouth Tracking
-4. Blink Detection
-5. Head Pose Estimation
-6. Object Detection using Yolo
-7. Audio Detection
+## ✨ Key Features
+- **Real-time Face Detection** using OpenCV & Dlib
+- **Eye Gaze & Blink Detection** to track student attention
+- **Head Pose Estimation** to detect looking away or cheating attempts
+- **YOLO-based Object Detection** to identify unauthorized items
+- **Audio Monitoring with PyAudio** to detect background noises
+- **Activity Logging**: Automatically records all suspicious activities in `activity.txt`
+- **Full-Stack Integration** with Flask backend, HTML/CSS/JS frontend, and SQL database
 
-## Technology Used 
-1. Python
-2. Comuter Vision 
-3. OpenCV
-4. Dlib
-5. Pyaudio
-6. Winsound
-7. Web Skills (HTML, CSS, JS)
-8. Flask Server
-9. SQL Database
+## 🛠 Tech Stack
+**Backend:** Python, Flask  
+**AI/ML:** OpenCV, Dlib, YOLO, PyAudio  
+**Frontend:** HTML, CSS, JavaScript  
+**Database:** SQL  
+**Other Tools:** NumPy, Pandas, Matplotlib (for analytics)
 
-## Contact 
-For any feedback or queries, please reach out to me at [LinkedIn](https://www.linkedin.com/in/krishnakumaragrawal/)
+## 🏗 System Architecture
+```
++-------------------+       +----------------+       +---------------+
+|  Webcam / Audio   | --->  |  AI Processing | --->  |  Alert & Logs  |
++-------------------+       +----------------+       +---------------+
+         |                        |                         |
+         v                        v                         v
+   Face Detection         Eye/Mouth Detection          Activity Log File
+   Head Pose Estimation    YOLO Object Detection        SQL Database
+         |                        |                         |
+         +------------------- Web UI (Flask) ----------------+
+```
+
+## 🚀 Getting Started
+### 1. Clone the Repository
+```bash
+git clone https://github.com/krishnakumaragrawal/Artificial-Intelligence-based-Online-Exam-Proctoring-System.git
+cd Artificial-Intelligence-based-Online-Exam-Proctoring-System
+```
+
+### 2. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Run the Application
+```bash
+python app.py
+```
+Access the system at `http://127.0.0.1:5000`
+
+## 📂 Project Structure
+```
+├── app.py                # Main Flask application
+├── detection/            # AI detection scripts
+├── templates/            # HTML templates for frontend
+├── static/               # CSS, JS, and images
+├── activity.txt          # Logs for suspicious activities
+├── requirements.txt      # Required dependencies
+└── README.md             # Project documentation
+```
+
+## 🎥 Demo
+*(Add screenshots or video link here)*
+
+## 📈 Future Improvements
+- AI-based anomaly scoring for higher accuracy
+- Cloud deployment for real-time remote monitoring
+- Live dashboard for analytics & reports
+- Multi-language alerts and accessibility features
+
+## 🤝 Contribution
+Contributions are welcome! Please fork the repository and submit a pull request.
+
+## 📜 License
+This project is licensed under the MIT License.
