@@ -10,30 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 </head>
 <body>
-    <!-- start quiz button  -->
-    <div class="start_btn"><button>Start Quiz</button></div>
-
-    <!-- info box  -->
-    <div class="info_box">
-        <div class="info-title"><span>Rules for the exam's quiz</span></div>
-        <div class="info-list">
-            <div class="info">
-                1. Once you select your answer, it can't be undone.
-            </div>
-            <div class="info">
-                2. You will have only 15 seconds per each question.
-            </div>
-            <div class="info">
-                3. You'll get points on the basis of your correct answers.
-            </div>
-        </div>
-        <div class="buttons">
-            <button class="quit">Exit Quiz</button>
-            <button class="restart">Continue</button>
-        </div>
-    </div>
-
-    <!-- Quiz box  -->
+    <!-- Quiz box -->
     <div class="quiz_box">
         <header>
             <div class="title">Quizo</div>
@@ -44,43 +21,36 @@
             <div class="time_line"></div>
         </header>
         <section>
-            <div class="que_text"></div>
-            <div class="option_list"></div>
-        </section>
-
-        <footer>
-            <div class="total_que">
+            {% if question %}
+            <div class="que_text">
+                <span>{{ question.numb }}. {{ question.question }}</span>
             </div>
-            <button class="next_btn">Next Question</button>
-        </footer>
+            <form method="POST" action="{{ url_for('quiz_answer') }}">
+                <div class="option_list">
+                    {% for opt in question.options %}
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="choice" value="{{ opt }}" required>
+                            <span>{{ opt }}</span>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+                <footer>
+                    <div class="total_que">
+                        <span><p>{{ quiz.index + 1 }}</p> of <p>{{ quiz.total }}</p> Questions</span>
+                    </div>
+                    <button type="submit" class="next_btn">Next Question</button>
+                </footer>
+            </form>
+            {% else %}
+            <div>No more questions. <a href="{{ url_for('quiz_result') }}">See result</a></div>
+            {% endif %}
+        </section>
     </div>
 
-    <!-- Result Box -->
-    <div class="result_box">
-        <div class="icon">
-          <i class="fas fa-crown"></i>
-        </div>
-        <div class="complete_text">You've completed the Quiz!</div>
-        <div class="score_text">
-          <!-- Here I've inserted Score Result from JavaScript -->
-        </div>
-        <div class="wait_text">Wait ...</div>
-        <div class="buttons">
-          <button class="restart leaderboard show-modal hidden">
-            Leaderboard
-          </button>
-          <button class="quit hidden">Quit Quiz</button>
-        </div>
-      </div>
-    
     <div class="camera">
         <img src="{{ url_for('video_feed') }}" id="videoElement" >
     </div>
-
-    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
-    <script src="../static/script.js"></script>
-    <script src="../static/questions.js"></script>
 </body>
 </html>

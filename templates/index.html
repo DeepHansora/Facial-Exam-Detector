@@ -26,25 +26,25 @@
 		<div class="row">
 			<!-- SIGN UP -->
 			<div class="col align-items-center flex-col sign-up">
-				<div class="form-wrapper align-items-center">
-					<div class="form sign-up">
+			<div class="form-wrapper align-items-center">
+					<form class="form sign-up" method="POST" action="{{ url_for('signup_form') }}">
 						<div class="input-group">
 							<i class='bx bxs-user'></i>
-							<input id = "email-signup" type = "email" placeholder = "Email *">
+							<input name="email" id = "email-signup" type = "email" placeholder = "Email *" required>
 						</div>
 						<div class="input-group">
 							<i class='bx bx-mail-send'></i>
-							<input id = "username-signup" type = "name" placeholder = "Username *"></input>
+							<input name="username" id = "username-signup" type = "text" placeholder = "Username *" required></input>
 						</div>
 						<div class="input-group">
 							<i class='bx bxs-lock-alt'></i>
-							<input id = "password-signup" type = "password" placeholder = "Password *"></input>
+							<input name="password" id = "password-signup" type = "password" placeholder = "Password *" required></input>
 						</div>
 						<div class="input-group">
 							<i class='bx bxs-lock-alt'></i>
-							<input id = "confirm-password-signup" type = "password" placeholder = "Confirm Password *"></input>
+							<input name="confirm_password" id = "confirm-password-signup" type = "password" placeholder = "Confirm Password *" required></input>
 						</div>
-						<button id = "create-acct-btn">Create Account</button>
+						<button type="submit" id = "create-acct-btn">Create Account</button>
 						<p>
 							<span>
 								Already have an account?
@@ -60,16 +60,16 @@
 			<!-- SIGN IN -->
 			<div class="col align-items-center flex-col sign-in">
 				<div class="form-wrapper align-items-center">
-					<div class="form sign-in">
+					<form class="form sign-in" method="POST" action="{{ url_for('login_form') }}">
 						<div class="input-group">
 							<i class='bx bxs-user'></i>
-							<input id = "email" type = "text" placeholder = "Email &#42;"></input>
+							<input name="email" id = "email" type = "text" placeholder = "Email *" required></input>
 						</div>
 						<div class="input-group">
 							<i class='bx bxs-lock-alt'></i>
-							<input id = "password" type = "password" placeholder = "Password &#42;"></input>
+							<input name="password" id = "password" type = "password" placeholder = "Password *" required></input>
 						</div>
-						<button id = "submit">Submit</button>
+						<button type="submit" id = "submit">Submit</button>
 						<p>
 							<b class="forget-btn pointer">
 								Forgot password?
@@ -117,10 +117,9 @@
 			<!-- END SIGN UP CONTENT -->
 		</div>
 		<!-- END CONTENT SECTION -->
-	</div>
+    </div>
 
     <script>
-
 		document.querySelector(".container").classList.add("hidden");
 		setTimeout(function(){
 			document.getElementById("myDiv").style.display = "none";
@@ -128,7 +127,7 @@
 		},5000);
     
 		let container = document.getElementById('container')
-		toggle = () => {
+		window.toggle = () => {
 			container.classList.toggle('sign-in')
 			container.classList.toggle('sign-up')
 		}
@@ -138,6 +137,4 @@
 	</script>
 
 </body>
-	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-	<script src="../static/login_script.js"></script>
 </html>

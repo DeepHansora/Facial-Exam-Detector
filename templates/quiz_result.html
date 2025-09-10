@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <title>Quiz Result</title>
+    <link rel="icon" href="../static/images/Portal.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <div class="result_box" style="display:block;">
+        <div class="icon">
+          <i class="fas fa-crown"></i>
+        </div>
+        <div class="complete_text">You've completed the Quiz!</div>
+        <div class="score_text">
+            <span>Score: <p>{{ score }}</p> out of <p>{{ total }}</p></span>
+        </div>
+        <div class="buttons">
+          <a href="{{ url_for('index_page') }}" class="restart">Back to Home</a>
+        </div>
+      </div>
+</body>
+</html>
