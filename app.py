@@ -1,125 +1,133 @@
-import cv2
-import imutils
-import time
-from facial_detections import detectFace
-from blink_detection import isBlinking
-from mouth_tracking import mouthTrack
-from object_detection import detectObject
-from eye_tracker import gazeDetection
-from head_pose_estimation import head_pose_detection 
-import winsound
-from datetime import datetime
+#!/usr/bin/env python3
+"""
+AI-Based Online Exam Proctoring System
+No JavaScript - Pure Python/Flask Implementation
+Optimized for Speed and Accuracy
+"""
 
-global data_record
-data_record = []
+import os
+import sys
+import logging
+from pathlib import Path
 
-#For Beeping
-frequency = 2500
-duration = 1000
+# Setup basic logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
 
-#OpenCV videocapture for the webcam
-cam = cv2.VideoCapture(0)
-
-#If camera is already opened
-if (cam.isOpened() == False):
-    cam.open()
-
-#Face Count If-else conditions
-def faceCount_detection(faceCount):
-    if faceCount > 1:
-        time.sleep(5)
-        remark = "Multiple faces has been detected."
-        winsound.Beep(frequency, duration)
-    elif faceCount == 0:
-        remark = "No face has been detected."
-        time.sleep(3)
-        winsound.Beep(frequency, duration)
-    else:
-        remark = "Face detecting properly."
-    return remark
-
-
-#Main function 
-def proctoringAlgo():
-
-    blinkCount = 0
-
-    while True:
-        ret, frame = cam.read()
-        # frame = imutils.resize(frame, width=450)
-
-        record = []
-
-        #Reading the Current time
-        current_time = datetime.now().strftime("%H:%M:%S.%f")
-        print("Current Time is:", current_time)
-        record.append(current_time)
-
-        #Returns the face count and will detect the face.
-        faceCount, faces = detectFace(frame)
-        print(faceCount_detection(faceCount))
-        record.append(faceCount_detection(faceCount))
-        # print(faceCount)
-
-        if faceCount == 1:
-
-            #Blink Detection
-            blinkStatus = isBlinking(faces, frame)
-            print(blinkStatus[2])
-
-            if blinkStatus[2] == "Blink":
-                blinkCount += 1
-                record.append(blinkStatus[2] + " count: " + str(blinkCount))
-            else:
-                record.append(blinkStatus[2])
-
-
-            # Gaze Detection
-            eyeStatus = (gazeDetection(faces, frame))
-            print(eyeStatus)
-            record.append(eyeStatus)
-
-            #Mouth Position Detection
-            print(mouthTrack(faces, frame))
-            record.append(mouthTrack(faces, frame))
-
-            #Object detection using YOLO
-            objectName = detectObject(frame)
-            print(objectName)
-            record.append(objectName)
-
-            if len(objectName) > 1:
-                time.sleep(4)
-                winsound.Beep(frequency, duration)
-                continue
-
-            # Head Pose estimation
-            print(head_pose_detection(faces, frame))
-            record.append(head_pose_detection(faces, frame))
-        
-        else:
-            data_record.append(record)
-            continue
-
-        data_record.append(record)
-        # eyeStatus = gazeDetection(faces, frame)
-        # print(eyeStatus)
-        # print(objectName) 
-
-        cv2.imshow('Frame', frame)
-
-        if cv2.waitKey(1) & 0xFF == ord('q'):
-            break
+def check_dependencies():
+    """Check if required dependencies are available"""
+    missing = []
     
-    cam.release()
-    cv2.destroyAllWindows()
+    try:
+        import cv2
+    except ImportError:
+        missing.append("opencv-python")
+    
+    try:
+        import flask
+    except ImportError:
+        missing.append("flask")
+    
+    try:
+        import numpy
+    except ImportError:
+        missing.append("numpy")
+    
+    if missing:
+        logger.error("Missing dependencies: " + ", ".join(missing))
+        logger.error("Install with: pip install " + " ".join(missing))
+        return False
+    
+    return True
+
+def setup_environment():
+    """Setup environment if needed"""
+    env_file = Path('.env')
+    if not env_file.exists():
+        logger.info("Creating .env file...")
+        env_content = """# Flask Configuration
+FLASK_SECRET_KEY=ai-proctoring-system-secret
+FLASK_DEBUG=True
+FLASK_HOST=127.0.0.1
+FLASK_PORT=5000
+
+# Camera Configuration
+CAMERA_INDEX=0
+VIDEO_WIDTH=640
+VIDEO_HEIGHT=480
+FPS=20
+
+# Database Configuration (Optional)
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=root
+DB_NAME=quizo
+"""
+        try:
+            with open(env_file, 'w') as f:
+                f.write(env_content)
+            logger.info("Environment file created")
+        except Exception as e:
+            logger.warning(f"Could not create .env file: {e}")
+
+def main():
+    """Main application entry point"""
+    logger.info("🚀 Starting AI-Based Online Exam Proctoring System")
+    logger.info("📝 Pure Python/Flask - No JavaScript")
+    logger.info("=" * 60)
+    
+    # Check dependencies
+    if not check_dependencies():
+        logger.error("❌ Dependency check failed")
+        return False
+    
+    # Setup environment
+    setup_environment()
+    
+    # Try to start the enhanced server
+    try:
+        logger.info("🌐 Starting Enhanced Server...")
+        from enhanced_server import app
+        
+        # Get configuration
+        host = os.getenv('FLASK_HOST', '127.0.0.1')
+        port = int(os.getenv('FLASK_PORT', 5000))
+        debug = os.getenv('FLASK_DEBUG', 'True').lower() == 'true'
+        
+        logger.info(f"✅ Server Configuration:")
+        logger.info(f"   📍 URL: http://{host}:{port}")
+        logger.info(f"   🔧 Debug: {debug}")
+        logger.info(f"   🎯 Features: Fast AI Proctoring, No JS, Pure Flask")
+        logger.info("")
+        logger.info("🎉 Ready! Open your browser and navigate to the URL above")
+        logger.info("=" * 60)
+        
+        # Run the application
+        app.run(
+            host=host,
+            port=port,
+            debug=debug,
+            threaded=True,
+            use_reloader=False
+        )
+        
+    except ImportError as e:
+        logger.error(f"❌ Cannot import enhanced server: {e}")
+        return False
+    except Exception as e:
+        logger.error(f"❌ Server error: {e}")
+        return False
+    
+    return True
 
 if __name__ == '__main__':
-    proctoringAlgo()
-
-    # Convert the list to a string with each element on a new line
-    activityVal = "\n".join(map(str, data_record))
-    # print(activityVal)
-
-    with open('activity.txt', 'w') as file:
-        file.write(str(activityVal))
+    try:
+        main()
+    except KeyboardInterrupt:
+        logger.info("\n👋 Server stopped by user")
+    except Exception as e:
+        logger.error(f"💥 Unexpected error: {e}")
+        sys.exit(1)

@@ -17,10 +17,44 @@
         <div class="complete_text">You've completed the Quiz!</div>
         <div class="score_text">
             <span>Score: <p>{{ score }}</p> out of <p>{{ total }}</p></span>
+            {% if percentage is defined %}
+            <span>Percentage: <p>{{ "%.1f"|format(percentage) }}%</p></span>
+            {% endif %}
+            {% if grade is defined %}
+            <span>Grade: <p class="grade-{{ grade }}">{{ grade }}</p></span>
+            {% endif %}
+            {% if time_taken is defined %}
+            <span>Time Taken: <p>{{ time_taken // 60 }}m {{ time_taken % 60 }}s</p></span>
+            {% endif %}
         </div>
         <div class="buttons">
-          <a href="{{ url_for('index_page') }}" class="restart">Back to Home</a>
+          <a href="{{ url_for('dashboard') if url_for('dashboard') else url_for('index_page') }}" class="restart">Back to Dashboard</a>
+          <a href="{{ url_for('quix_page') }}" class="restart">Take Again</a>
         </div>
       </div>
+      
+      <style>
+        .grade-A { color: #28a745; }
+        .grade-B { color: #17a2b8; }
+        .grade-C { color: #ffc107; }
+        .grade-D { color: #fd7e14; }
+        .grade-F { color: #dc3545; }
+        .result_box .score_text span {
+            display: block;
+            margin: 10px 0;
+        }
+        .buttons a {
+            margin: 5px;
+            padding: 10px 20px;
+            text-decoration: none;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .buttons a:hover {
+            background: #0056b3;
+        }
+      </style>
 </body>
 </html>
